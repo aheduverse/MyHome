@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Muhammad AH</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      padding-top: 60px;
+      transition: 0.5s;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .container {
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .letter {
+      display: inline-block;
+    }
+
+    .clock {
+      margin: 10px;
+      opacity: 0.8;
+    }
+
+    /* SEARCH BAR */
+    .search-box {
+      display: flex;
+      width: 80%;
+      max-width: 650px;
+      margin: 15px auto;
+      align-items: center;
+      background: rgba(255,255,255,0.15);
+      border-radius: 30px;
+      padding: 5px;
+    }
+
+    .search-left {
+      width: 55px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-left img {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background: transparent;
+      color: white;
+    }
+
+    input::placeholder {
+      color: white;
+      opacity: 0.9;
+    }
+
+    .search-right {
+      width: 40px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .apps {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 25px;
+      flex-wrap: nowrap;
+    }
+
+    .app {
+      width: 65px;
+      height: 65px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .app img {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 4px;
+    }
+
+    .app:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.35);
+    }
+
+    .quote {
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+
+  <h1 id="name"></h1>
+
+  <div class="clock" id="clock"></div>
+
+  <div class="search-box">
+    <div class="search-left">
+      <img src="https://i.ibb.co/Xxp11z0y/20260502-192512.png" alt="logo">
+    </div>
+
+    <input id="search" placeholder="Search Muhammad AH or type URL">
+    <div class="search-right" onclick="search()">🔍</div>
+  </div>
+
+  <div class="quote" id="quote"></div>
+
+  <div class="apps">
+
+    <div class="app" onclick="openApp('https://youtube.com')">
+      <img src="https://cdn.simpleicons.org/youtube/FF0000">
+      YouTube
+    </div>
+
+    <div class="app" onclick="openApp('https://facebook.com')">
+      <img src="https://cdn.simpleicons.org/facebook/1877F2">
+      Facebook
+    </div>
+
+    <div class="app" onclick="openApp('https://instagram.com')">
+      <img src="https://cdn.simpleicons.org/instagram/E4405F">
+      Instagram
+    </div>
+
+    <div class="app" onclick="openApp('https://amazon.in')">
+      <img src="https://i.ibb.co/Pvg9YVbp/20260501-232747.png">
+      Amazon
+    </div>
+
+    <div class="app" onclick="openApp('https://flipkart.com')">
+      <img src="https://i.ibb.co/BVbLMN3d/20260501-232705.png">
+      Flipkart
+    </div>
+
+  </div>
+</div>
+
+<script>
+setInterval(()=>{
+  document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+},1000);
+
+function search(){
+  let q=document.getElementById('search').value;
+  if(q) window.open('https://www.google.com/search?q='+q,'_blank');
+}
+
+document.getElementById('search').addEventListener('keypress', function(e){
+  if(e.key==='Enter') search();
+});
+
+function openApp(url){ window.open(url,'_blank'); }
+
+// COLORS
+const colors = ['red','orange','yellow','green','blue','purple','cyan','pink'];
+
+// NAME
+const name = "MUHAMMAD AH";
+let html = '';
+
+for (let i = 0; i < name.length; i++) {
+  if (name[i] === ' ') {
+    html += `<span class="letter" style="display:inline-block;width:14px"></span>`;
+  } else {
+    html += `<span class="letter" style="color:${colors[i % colors.length]}">${name[i]}</span>`;
+  }
+}
+document.getElementById('name').innerHTML = html;
+
+// QUOTES
+let quotes=[
+"Focus on your goal 🚀",
+"Dream big, start small",
+"Consistency beats talent",
+"Keep pushing forward"
+];
+
+setInterval(()=>{
+  document.getElementById('quote').innerText=
+  quotes[Math.floor(Math.random()*quotes.length)];
+},3000);
+
+// BACKGROUND CHANGE
+let bgIndex=0;
+const bgs=[
+'linear-gradient(135deg,#667eea,#764ba2)',
+'linear-gradient(135deg,#ff512f,#dd2476)',
+'linear-gradient(135deg,#1f4037,#99f2c8)'
+];
+
+document.body.addEventListener('dblclick',()=>{
+  bgIndex=(bgIndex+1)%bgs.length;
+  document.body.style.background=bgs[bgIndex];
+});
+
+// ANIMATION DOTS
+let c=document.getElementById('bg');
+let ctx=c.getContext('2d');
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+
+let dots=[];
+for(let i=0;i<60;i++)
+  dots.push({x:Math.random()*c.width,y:Math.random()*c.height,r:2});
+
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='white';
+
+  dots.forEach(d=>{
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fill();
+    d.y+=0.5;
+    if(d.y>c.height) d.y=0;
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
